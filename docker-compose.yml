@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: maternity-money-dev
+    ports:
+      - "5173:5173" # Map host port 5173 to container port 5173
+    volumes:
+      - .:/app    # Mount the current directory into the container
+      - /app/node_modules # Anonymous volume for node_modules to prevent host synchronization issues
+    environment:
+      - NODE_ENV=development
+    working_dir: /app
+    command: sh -c "pnpm install && pnpm dev --host 0.0.0.0"

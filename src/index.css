@@ -1,0 +1,66 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-pastel-pink: #FFD1DC;
+  --color-pastel-lavender: #E6E6FA;
+  --color-pastel-mint: #98FF98;
+
+  --font-family-sans: 'Noto Sans JP', system-ui, sans-serif;
+}
+
+:root {
+  font-family: 'Noto Sans JP', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light;
+  color: rgba(0, 0, 0, 0.87);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  min-height: 100vh;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* レスポンシブ対応: 768px以上で横並び */
+@media (min-width: 768px) {
+  .responsive-panel {
+    max-width: 672px !important;
+  }
+  .responsive-input-row {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 1rem !important;
+  }
+  .responsive-label {
+    margin-bottom: 0 !important;
+    text-align: left !important;
+  }
+  .responsive-input {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "name": "maternity-money-counter",
+  "title": "Maternity Money Counter - 妊婦向けモチベーション支援アプリ",
+  "version": "1.0.0",
+  "status": "in_development",
+  "created_at": "2026-02-08",
+  "updated_at": "2026-02-08",
+  "owner": "Claude Code",
+  "description": "妊婦が妊娠期間を前向きに乗り越えるためのモチベーションを、リアルタイムで増加する金額表示と将来予測によって提供するWebアプリケーション",
+  "phases": {
+    "requirements": {
+      "status": "completed",
+      "file": "requirements.md",
+      "completed_at": "2026-02-08"
+    },
+    "design": {
+      "status": "completed",
+      "file": "design.md",
+      "completed_at": "2026-02-08"
+    },
+    "tasks": {
+      "status": "in_progress",
+      "file": "tasks.md"
+    },
+    "implementation": {
+      "status": "pending",
+      "file": null
+    }
+  },
+  "technology_stack": {
+    "frontend": {
+      "framework": "React 19",
+      "language": "TypeScript",
+      "styling": "Tailwind CSS 4.0+",
+      "state_management": "React Context API",
+      "date_processing": "date-fns"
+    },
+    "backend": {
+      "storage": "Browser localStorage (Web Storage API)",
+      "type": "Client-side only"
+    },
+    "build_tools": {
+      "bundler": "Vite v5+",
+      "testing_unit": "Vitest",
+      "testing_component": "React Testing Library",
+      "testing_e2e": "Playwright"
+    },
+    "deployment": {
+      "hosting": "Vercel",
+      "ci_cd": "GitHub Actions",
+      "development": "Docker (Node 24-alpine)"
+    }
+  },
+  "requirements_count": {
+    "total": 32,
+    "implemented": 0,
+    "in_progress": 0,
+    "pending": 32
+  },
+  "user_stories": [
+    {
+      "id": "US-1",
+      "title": "初回設定",
+      "description": "ユーザーがアプリに初めてアクセスしたとき、最終月経日と増加レートを設定してアプリを利用開始する",
+      "acceptance_criteria": [
+        "最終月経日を「YYYY-MM-DD」形式で入力できる",
+        "増加レート（円/秒）を入力できる",
+        "設定後、メイン画面で累積金額が表示される",
+        "設定が localStorage に保存される"
+      ]
+    },
+    {
+      "id": "US-2",
+      "title": "日常的な確認",
+      "description": "ユーザーがアプリにアクセスして、リアルタイム金額と将来予測を確認する",
+      "acceptance_criteria": [
+        "累積金額が1秒ごとに増加する",
+        "増加レートが適用されている",
+        "将来予測（1週間後、2週間後、出産予定日）が表示される",
+        "日本円形式で表示される"
+      ]
+    },
+    {
+      "id": "US-3",
+      "title": "設定変更",
+      "description": "ユーザーが増加レートや最終月経日を変更する",
+      "acceptance_criteria": [
+        "増加レート変更が即座に反映される",
+        "最終月経日変更が即座に反映される",
+        "変更が localStorage に自動保存される",
+        "入力検証エラーが表示される"
+      ]
+    },
+    {
+      "id": "US-4",
+      "title": "ブラウザ再起動後の継続",
+      "description": "ユーザーがブラウザを閉じて再起動しても、前回の進捗が復元される",
+      "acceptance_criteria": [
+        "localStorage から設定が復元される",
+        "最終月経日から計算した最新金額が表示される",
+        "進捗がリセットされない"
+      ]
+    }
+  ],
+  "key_metrics": {
+    "performance": {
+      "initial_load": "< 3 seconds",
+      "memory_usage": "< 50MB",
+      "cpu_idle": "< 1%"
+    },
+    "quality": {
+      "test_coverage": ">= 80%",
+      "lighthouse_score": ">= 90",
+      "browser_compatibility": ["Chrome", "Safari", "Firefox", "Edge"]
+    }
+  },
+  "constraints": {
+    "scope": "シングルユーザー、ローカルブラウザ内での処理",
+    "data_location": "Browser localStorage のみ、サーバー不使用",
+    "no_features": [
+      "マルチユーザー対応",
+      "サーバーサイド同期",
+      "金銭的取引",
+      "SNS連携",
+      "医療的アドバイス"
+    ]
+  },
+  "deliverables": [
+    {
+      "name": "React TypeScript Project",
+      "type": "source_code",
+      "description": "Vite + React 19 + TypeScript プロジェクト"
+    },
+    {
+      "name": "Tailwind CSS Configuration",
+      "type": "configuration",
+      "description": "パステルカラーパレット対応設定"
+    },
+    {
+      "name": "Docker Development Environment",
+      "type": "infrastructure",
+      "description": "Node 24-alpine ベースの開発環境"
+    },
+    {
+      "name": "GitHub Actions CI/CD",
+      "type": "automation",
+      "description": "テスト・ビルド・デプロイメントパイプライン"
+    },
+    {
+      "name": "Vercel Deployment",
+      "type": "deployment",
+      "description": "本番環境デプロイメント"
+    },
+    {
+      "name": "Unit & Integration Tests",
+      "type": "testing",
+      "description": "Vitest + React Testing Library テストスイート"
+    }
+  ]
+}
