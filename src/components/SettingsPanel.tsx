@@ -3,13 +3,14 @@ import { useAppContext } from '../hooks/useAppContext';
 import { useStorage } from '../hooks/useStorage';
 import { formatDate } from '../utils/formatting';
 import { validateRate, validateStartDate } from '../utils/validation';
+import { calculateInitialMoney } from '../utils/calculations';
 
 /**
  * SettingsPanel コンポーネント
  * 増加レートと最終月経日の設定 UI を提供
  */
 export const SettingsPanel = forwardRef<HTMLDivElement>((_props, ref) => {
-  const { rate, setRate, startDate, setStartDate } = useAppContext();
+  const { rate, setRate, startDate, setStartDate, setMoney } = useAppContext();
   const { saveRate, saveStartDate } = useStorage();
 
   // フォーム入力の一時状態
@@ -74,6 +75,10 @@ export const SettingsPanel = forwardRef<HTMLDivElement>((_props, ref) => {
         const newDate = new Date(tempStartDate);
         saveStartDate(newDate);
         setStartDate(newDate);
+
+        // 累積金額を再計算
+        const initialMoney = calculateInitialMoney(newDate, newRate);
+        setMoney(initialMoney);
       }
 
       // 成功メッセージを表示
